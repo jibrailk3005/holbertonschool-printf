@@ -1,0 +1,46 @@
+#include "main.h"
+#include <unistd.h>
+
+/**
+ * handle_format - Handles format specifiers
+ * @format: Format string
+ * @i: Current position in format
+ * @args: Variadic arguments
+ *
+ * Return: Number of characters printed
+ */
+int handle_format(const char *format, int *i, va_list args)
+{
+	int count = 0;
+
+	if (format[*i + 1] == 'c')
+	{
+		count = print_char(args);
+		(*i)++;
+	}
+	else if (format[*i + 1] == 's')
+	{
+		count = print_string(args);
+		(*i)++;
+	}
+	else if (format[*i + 1] == '%')
+	{
+		write(1, "%", 1);
+		count = 1;
+		(*i)++;
+	}
+	else
+	{
+		write(1, "%", 1);
+		count++;
+
+		if (format[*i + 1] != '\0')
+		{
+			(*i)++;
+			write(1, &format[*i], 1);
+			count++;
+		}
+	}
+
+	return (count);
+}
