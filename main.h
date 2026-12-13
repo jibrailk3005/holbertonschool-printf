@@ -14,5 +14,6 @@ int _printf(const char *format, ...);
 int print_char(va_list args);
 int print_string(va_list args);
 int handle_format(const char *format, int *i, va_list args);
+int print_number(int n);
 #endif
 

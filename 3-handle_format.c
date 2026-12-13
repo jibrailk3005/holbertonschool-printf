@@ -18,30 +18,30 @@ int handle_format(const char *format, int *i, va_list args)
 		return (-1);
 
 	if (format[*i + 1] == 'c')
-	{
 		count = print_char(args);
-		(*i)++;
-	}
 	else if (format[*i + 1] == 's')
-	{
 		count = print_string(args);
-		(*i)++;
-	}
+	else if (format[*i + 1] == 'd' || format[*i + 1] == 'i')
+		count = print_number(va_arg(args, int));
 	else if (format[*i + 1] == '%')
 	{
 		write(1, "%", 1);
 		count = 1;
-		(*i)++;
 	}
 	else
 	{
 		write(1, "%", 1);
 		count++;
 
-		(*i)++;
-		write(1, &format[*i], 1);
-		count++;
+		if (format[*i + 1] != '\0')
+		{
+			(*i)++;
+			write(1, &format[*i], 1);
+			count++;
+		}
 	}
+
+	(*i)++;
 
 	return (count);
 }
