@@ -1,3 +1,4 @@
+
 #include "main.h"
 #include <unistd.h>
 
@@ -7,11 +8,14 @@
  * @i: Current position in format
  * @args: Variadic arguments
  *
- * Return: Number of characters printed
+ * Return: Number of characters printed, or -1
  */
 int handle_format(const char *format, int *i, va_list args)
 {
 	int count = 0;
+
+	if (format[*i + 1] == '\0')
+		return (-1);
 
 	if (format[*i + 1] == 'c')
 	{
@@ -34,13 +38,11 @@ int handle_format(const char *format, int *i, va_list args)
 		write(1, "%", 1);
 		count++;
 
-		if (format[*i + 1] != '\0')
-		{
-			(*i)++;
-			write(1, &format[*i], 1);
-			count++;
-		}
+		(*i)++;
+		write(1, &format[*i], 1);
+		count++;
 	}
 
 	return (count);
 }
+
